@@ -1,0 +1,87 @@
+---
+import Icon from '../../../components/Icon.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { CONTACT, SITE, SOCIAL, getWhatsAppUrl } from '../../../data/site';
+
+const whatsAppUrl = getWhatsAppUrl('en');
+---
+
+<BaseLayout
+	title="About | Bryan Becerra"
+	description="Professional profile of Bryan Becerra, Power Platform and .NET developer focused on operational efficiency and scalable solutions."
+	lang="en"
+	canonicalPath="/portfolio/en/about"
+	alternates={[
+		{ lang: 'es-CL', path: '/portfolio/sobre-mi' },
+		{ lang: 'en', path: '/portfolio/en/about' },
+	]}
+	homePath="/portfolio/en"
+	navItems={[
+		{ label: 'Home', href: '/portfolio/en' },
+		{ label: 'Projects', href: '/portfolio/en#projects' },
+		{ label: 'Contact', href: '/portfolio/en#contact' },
+	]}
+	switchHref="/portfolio/sobre-mi"
+	switchLabel="ES"
+	switchLang="es"
+>
+	<section class="section">
+		<div class="container">
+			<a class="back-link" href="/portfolio/en">← Back to home</a>
+			<h1 class="section-title">About me</h1>
+			<div class="about-grid">
+				<article class="panel reveal">
+					<p class="eyebrow">Professional profile</p>
+					<p>
+						I am a {SITE.roleEn} with hands-on experience designing enterprise solutions using Microsoft
+						Power Platform and .NET backend services. My core focus is process automation, data
+						optimization, and scalable architecture.
+					</p>
+					<p>
+						My technical scope includes Power Apps (Canvas and Model-Driven), Power Automate, Dataverse,
+						C# plugins, and REST integrations with communication channels and external systems.
+					</p>
+					<p>
+						I look for projects where technical implementation creates clear operational and business
+						value.
+					</p>
+				</article>
+				<article class="panel reveal">
+					<h2>Resources</h2>
+					<div class="resource-grid">
+						<a class="resource-btn" href="/files/Bryan_Becerra_CV_EN.pdf" target="_blank">
+							<Icon name="download" size={18} />
+							<span>Download CV EN</span>
+						</a>
+						<a class="resource-btn" href="/files/Bryan_Becerra_CV_ES.pdf" target="_blank">
+							<Icon name="download" size={18} />
+							<span>Descargar CV ES</span>
+						</a>
+						<a class="resource-btn" href="/files/Carta_Presentacion_Bryan_Becerra.pdf" target="_blank">
+							<Icon name="download" size={18} />
+							<span>Cover letter (ES)</span>
+						</a>
+						<a class="resource-btn" href={SOCIAL.linkedin} target="_blank" rel="noreferrer noopener">
+							<Icon name="linkedin" size={18} />
+							<span>LinkedIn</span>
+						</a>
+						<a class="resource-btn" href={SOCIAL.github} target="_blank" rel="noreferrer noopener">
+							<Icon name="github" size={18} />
+							<span>GitHub</span>
+						</a>
+					</div>
+					<div class="cta-row">
+						<a class="btn btn-primary" href={`mailto:${CONTACT.email}`}>
+							<Icon name="mail" size={18} className="btn__icon" />
+							Send email
+						</a>
+						<a class="btn btn-secondary" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+							<Icon name="whatsapp" size={18} className="btn__icon" />
+							WhatsApp
+						</a>
+					</div>
+				</article>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

@@ -1,0 +1,193 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../../components/Icon.astro';
+import ProjectCard from '../../components/ProjectCard.astro';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CONTACT, SITE, SOCIAL, getWhatsAppUrl } from '../../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => data.lang === 'es')).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const whatsAppUrl = getWhatsAppUrl('es');
+---
+
+<BaseLayout
+	title="Bryan Becerra | Power Platform & .NET"
+	description="Portfolio profesional de Bryan Becerra. Desarrollo en Power Platform y .NET con foco en automatización de procesos, integraciones empresariales y resultados medibles."
+	lang="es"
+	canonicalPath="/portfolio"
+	alternates={[
+		{ lang: 'es-CL', path: '/portfolio' },
+		{ lang: 'en', path: '/portfolio/en' },
+	]}
+	homePath="/portfolio"
+	navItems={[
+		{ label: 'Servicios', href: '#servicios' },
+		{ label: 'Proyectos', href: '#proyectos' },
+		{ label: 'Sobre mí', href: '/portfolio/sobre-mi' },
+		{ label: 'Contacto', href: '#contacto' },
+	]}
+	switchHref="/portfolio/en"
+	switchLabel="EN"
+	switchLang="en"
+>
+	<section class="hero">
+		<div class="container hero-grid">
+			<div class="reveal">
+				<p class="eyebrow">Power Platform + .NET Developer</p>
+				<h1 class="hero-name">
+					<span class="typewriter-text" data-typewriter={SITE.displayName} aria-label={SITE.displayName}></span>
+				</h1>
+				<h2 class="hero-value">Automatizo procesos y construyo soluciones empresariales que mueven negocio.</h2>
+				<p>
+					Soy desarrollador Power Platform & .NET en Santiago, Chile. Diseño aplicaciones, integraciones y
+					flujos que convierten tareas manuales en operaciones escalables.
+				</p>
+				<div class="cta-row">
+					<a class="btn btn-primary" href={`mailto:${CONTACT.email}`}>
+						<Icon name="mail" size={18} className="btn__icon" />
+						Enviar email
+					</a>
+					<a class="btn btn-secondary" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+						<Icon name="whatsapp" size={18} className="btn__icon" />
+						WhatsApp
+					</a>
+				</div>
+			</div>
+			<aside class="impact-panel reveal" aria-label="Resultados">
+				<p class="eyebrow">Resultados comprobados</p>
+				<div class="hero-kpis">
+					<div class="kpi">
+						<strong>-35%</strong>
+						<span>de tiempo operativo en automatizaciones críticas de negocio</span>
+					</div>
+					<div class="kpi">
+						<strong>+40%</strong>
+						<span>de rendimiento en consultas sobre Dataverse en producción</span>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section id="servicios" class="section">
+		<div class="container">
+			<h2 class="section-title">¿Qué hago?</h2>
+			<p class="section-intro">
+				Me enfoco en resolver cuellos de botella operativos con soluciones que conectan procesos,
+				datos y canales de atención.
+			</p>
+			<div class="service-grid">
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="apps" size={18} />
+						<h3>Power Apps empresarial</h3>
+					</div>
+					<p>Apps Canvas y Model-Driven para operación comercial, servicio y backoffice.</p>
+				</article>
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="flow" size={18} />
+						<h3>Automatización con Power Automate</h3>
+					</div>
+					<p>Flujos con validaciones, trazabilidad y manejo de errores en escenarios productivos.</p>
+				</article>
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="api" size={18} />
+						<h3>Integraciones y backend</h3>
+					</div>
+					<p>Plugins C#, APIs REST y capas .NET para integrar WhatsApp, call center y otros sistemas.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section id="proyectos" class="section">
+		<div class="container">
+			<h2 class="section-title">Proyectos destacados</h2>
+			<p class="section-intro">
+				Tres casos reales donde combiné arquitectura técnica y foco de negocio para generar impacto
+				medible.
+			</p>
+			<div class="cards-grid">
+				{
+					projects.map((project) => (
+						<ProjectCard
+							title={project.data.title}
+							excerpt={project.data.excerpt}
+							client={project.data.client}
+							period={project.data.period}
+							stack={project.data.stack}
+							metrics={project.data.metrics}
+							href={`/portfolio/proyectos/${project.data.urlSlug}`}
+							detailLabel="Ver caso completo"
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="about" class="section">
+		<div class="container about-grid">
+			<article class="panel reveal">
+				<h2 class="section-title">Sobre mí</h2>
+				<p>
+					Soy analista programador y desarrollador enfocado en ecosistema Microsoft y backend .NET.
+					Trabajo con un enfoque práctico: entender el problema de negocio primero y luego elegir la
+					solución técnica más sostenible.
+				</p>
+				<p>
+					Me interesa colaborar en equipos donde pueda aportar con automatización, calidad de datos y
+					mejora continua.
+				</p>
+				<a class="inline-link inline-link--with-icon" href="/portfolio/sobre-mi">
+					Conocer perfil completo
+					<Icon name="arrow-right" size={16} />
+				</a>
+			</article>
+			<article class="panel reveal">
+				<h3>Perfiles y recursos</h3>
+				<div class="resource-grid">
+					<a class="resource-btn" href={SOCIAL.linkedin} target="_blank" rel="noreferrer noopener">
+						<Icon name="linkedin" size={18} />
+						<span>LinkedIn</span>
+					</a>
+					<a class="resource-btn" href={SOCIAL.github} target="_blank" rel="noreferrer noopener">
+						<Icon name="github" size={18} />
+						<span>GitHub</span>
+					</a>
+					<a class="resource-btn" href="/files/Bryan_Becerra_CV_ES.pdf" target="_blank">
+						<Icon name="download" size={18} />
+						<span>CV Español (PDF)</span>
+					</a>
+					<a class="resource-btn" href="/files/Bryan_Becerra_CV_EN.pdf" target="_blank">
+						<Icon name="download" size={18} />
+						<span>CV English (PDF)</span>
+					</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section id="contacto" class="section">
+		<div class="container panel reveal">
+			<h2 class="section-title">Contacto</h2>
+			<p>
+				Estoy disponible para oportunidades laborales y proyectos freelance en automatización,
+				Power Platform y backend .NET.
+			</p>
+			<div class="cta-row">
+				<a class="btn btn-primary" href={`mailto:${CONTACT.email}`}>
+					<Icon name="mail" size={18} className="btn__icon" />
+					Enviar email
+				</a>
+				<a class="btn btn-secondary" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+					<Icon name="whatsapp" size={18} className="btn__icon" />
+					Escribir por WhatsApp
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

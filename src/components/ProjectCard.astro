@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+
+interface Props {
+	title: string;
+	excerpt: string;
+	client: string;
+	period: string;
+	stack: string[];
+	metrics: string[];
+	href: string;
+	detailLabel: string;
+}
+
+const { title, excerpt, client, period, stack, metrics, href, detailLabel } = Astro.props;
+---
+
+<article class="project-card reveal">
+	<p class="eyebrow">{client} · {period}</p>
+	<h3>{title}</h3>
+	<p>{excerpt}</p>
+	<ul class="tag-list" aria-label="Tecnologías">
+		{
+			stack.map((item) => (
+				<li class="chip">{item}</li>
+			))
+		}
+	</ul>
+	<ul class="metric-list">
+		{
+			metrics.map((metric) => (
+				<li>{metric}</li>
+			))
+		}
+	</ul>
+	<a class="inline-link inline-link--with-icon" href={href}>
+		{detailLabel}
+		<Icon name="arrow-right" size={16} />
+	</a>
+</article>

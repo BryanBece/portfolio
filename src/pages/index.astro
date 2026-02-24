@@ -1,0 +1,23 @@
+---
+const redirectTarget = '/portfolio/';
+---
+
+<!doctype html>
+<html lang="es">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Redireccionando | BBPstudio</title>
+		<link rel="icon" type="image/png" href="/BBPstudio-logo.png" />
+		<meta http-equiv="refresh" content={`0;url=${redirectTarget}`} />
+		<link rel="canonical" href={`https://bbpstudio.com${redirectTarget}`} />
+		<script is:inline>
+			window.location.replace('/portfolio/');
+		</script>
+	</head>
+	<body>
+		<p>
+			Redireccionando a <a href={redirectTarget}>/portfolio/</a>...
+		</p>
+	</body>
+</html>

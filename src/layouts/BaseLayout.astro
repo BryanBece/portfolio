@@ -1,0 +1,202 @@
+---
+import PortfolioFooter from '../components/PortfolioFooter.astro';
+import PortfolioHeader from '../components/PortfolioHeader.astro';
+import Icon from '../components/Icon.astro';
+import { CONTACT, SITE, SOCIAL, getWhatsAppUrl } from '../data/site';
+import '../styles/global.css';
+
+interface NavItem {
+	label: string;
+	href: string;
+}
+
+interface AlternateLink {
+	lang: string;
+	path: string;
+}
+
+interface Props {
+	title: string;
+	description: string;
+	lang: 'es' | 'en';
+	canonicalPath: string;
+	alternates: AlternateLink[];
+	homePath: string;
+	navItems: NavItem[];
+	switchHref: string;
+	switchLabel: string;
+	switchLang: 'es' | 'en';
+}
+
+const {
+	title,
+	description,
+	lang,
+	canonicalPath,
+	alternates,
+	homePath,
+	navItems,
+	switchHref,
+	switchLabel,
+	switchLang,
+} = Astro.props;
+
+const normalizePath = (path: string) => (path.endsWith('/') ? path : `${path}/`);
+const canonicalUrl = new URL(normalizePath(canonicalPath), SITE.url).toString();
+const ogImage = new URL('/BBPstudio-logo.png', SITE.url).toString();
+const whatsAppUrl = getWhatsAppUrl(lang);
+const personJsonLd = {
+	'@context': 'https://schema.org',
+	'@type': 'Person',
+	name: SITE.author,
+	url: `${SITE.url}/portfolio/`,
+	jobTitle: lang === 'es' ? SITE.roleEs : SITE.roleEn,
+	email: CONTACT.email,
+	sameAs: [SOCIAL.linkedin, SOCIAL.github],
+	address: {
+		'@type': 'PostalAddress',
+		addressLocality: 'Santiago',
+		addressCountry: 'CL',
+	},
+};
+---
+
+<!doctype html>
+<html lang={lang}>
+	<head>
+		<meta charset="UTF-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<meta name="generator" content={Astro.generator} />
+		<meta name="theme-color" content="#0D0D0D" />
+		<title>{title}</title>
+		<meta name="description" content={description} />
+		<meta property="og:type" content="website" />
+		<meta property="og:title" content={title} />
+		<meta property="og:description" content={description} />
+		<meta property="og:url" content={canonicalUrl} />
+		<meta property="og:image" content={ogImage} />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content={title} />
+		<meta name="twitter:description" content={description} />
+		<meta name="twitter:image" content={ogImage} />
+		<link rel="canonical" href={canonicalUrl} />
+		<link rel="icon" type="image/png" href="/BBPstudio-logo.png" />
+		<link rel="shortcut icon" href="/BBPstudio-logo.png" />
+		<link rel="apple-touch-icon" href="/BBPstudio-logo.png" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" />
+		<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+		<link
+			href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap"
+			rel="stylesheet"
+		/>
+		{
+			alternates.map((item) => (
+				<link rel="alternate" hrefLang={item.lang} href={`${SITE.url}${normalizePath(item.path)}`} />
+			))
+		}
+		<link rel="alternate" hrefLang="x-default" href={`${SITE.url}/portfolio/`} />
+		<script type="application/ld+json" set:html={JSON.stringify(personJsonLd)} />
+	</head>
+	<body>
+		<a href="#content" class="skip-link">{lang === 'es' ? 'Saltar al contenido' : 'Skip to content'}</a>
+		<PortfolioHeader
+			homePath={homePath}
+			navItems={navItems}
+			switchHref={switchHref}
+			switchLabel={switchLabel}
+			switchLang={switchLang}
+		/>
+		<main id="content">
+			<slot />
+		</main>
+		<a class="floating-whatsapp" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+			<Icon name="whatsapp" size={16} />
+			<span>WhatsApp</span>
+		</a>
+		<PortfolioFooter lang={lang} />
+		<script is:inline>
+			const LANG_KEY = 'bbpstudio-lang';
+			const path = window.location.pathname;
+			if (path.startsWith('/portfolio/en')) localStorage.setItem(LANG_KEY, 'en');
+			if (path.startsWith('/portfolio') && !path.startsWith('/portfolio/en')) localStorage.setItem(LANG_KEY, 'es');
+			for (const link of document.querySelectorAll('[data-lang-switch]')) {
+				link.addEventListener('click', () => {
+					localStorage.setItem(LANG_KEY, link.getAttribute('data-lang-value') ?? 'en');
+				});
+			}
+			if ((path === '/portfolio' || path === '/portfolio/') && localStorage.getItem(LANG_KEY) === 'en') {
+				window.location.replace('/portfolio/en/');
+			}
+
+			const header = document.querySelector('[data-site-header]');
+			const toggleNode = document.querySelector('[data-menu-toggle]');
+			const mobileNavNode = document.querySelector('[data-mobile-nav]');
+			if (header && toggleNode && mobileNavNode) {
+				const toggle = /** @type {HTMLButtonElement} */ (toggleNode);
+				const mobileNav = /** @type {HTMLElement} */ (mobileNavNode);
+				header.setAttribute('data-menu-open', 'false');
+				const closeMenu = () => {
+					toggle.setAttribute('aria-expanded', 'false');
+					mobileNav.hidden = true;
+					header.setAttribute('data-menu-open', 'false');
+					document.body.classList.remove('menu-open');
+				};
+				const openMenu = () => {
+					toggle.setAttribute('aria-expanded', 'true');
+					mobileNav.hidden = false;
+					header.setAttribute('data-menu-open', 'true');
+					document.body.classList.add('menu-open');
+				};
+				toggle.addEventListener('click', () => {
+					if (toggle.getAttribute('aria-expanded') === 'true') {
+						closeMenu();
+						return;
+					}
+					openMenu();
+				});
+				for (const link of mobileNav.querySelectorAll('[data-mobile-link], .lang-switch--mobile')) {
+					link.addEventListener('click', () => closeMenu());
+				}
+				document.addEventListener('keydown', (event) => {
+					if (event.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+						closeMenu();
+					}
+				});
+				document.addEventListener('click', (event) => {
+					if (toggle.getAttribute('aria-expanded') !== 'true') return;
+					const target = /** @type {Node | null} */ (event.target);
+					if (target && !header.contains(target)) {
+						closeMenu();
+					}
+				});
+				window.addEventListener('resize', () => {
+					if (window.innerWidth > 940 && toggle.getAttribute('aria-expanded') === 'true') {
+						closeMenu();
+					}
+				});
+			}
+
+			const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+			const typewriterNodes = document.querySelectorAll('[data-typewriter]');
+			for (const node of typewriterNodes) {
+				const element = /** @type {HTMLElement} */ (node);
+				const fullText = element.dataset.typewriter ?? '';
+				if (!fullText) continue;
+				if (prefersReducedMotion) {
+					element.textContent = fullText;
+					continue;
+				}
+				let index = 0;
+				const tick = () => {
+					index += 1;
+					element.textContent = fullText.slice(0, index);
+					if (index < fullText.length) {
+						window.setTimeout(tick, 88);
+					}
+				};
+				element.textContent = '';
+				window.setTimeout(tick, 320);
+			}
+		</script>
+	</body>
+</html>

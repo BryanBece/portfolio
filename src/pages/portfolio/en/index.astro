@@ -1,0 +1,191 @@
+---
+import { getCollection } from 'astro:content';
+import Icon from '../../../components/Icon.astro';
+import ProjectCard from '../../../components/ProjectCard.astro';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import { CONTACT, SITE, SOCIAL, getWhatsAppUrl } from '../../../data/site';
+
+const projects = (await getCollection('projects', ({ data }) => data.lang === 'en')).sort(
+	(a, b) => a.data.order - b.data.order,
+);
+const whatsAppUrl = getWhatsAppUrl('en');
+---
+
+<BaseLayout
+	title="Bryan Becerra | Power Platform & .NET Developer"
+	description="Professional portfolio of Bryan Becerra. Power Platform and .NET solutions for enterprise automation, integrations, and measurable impact."
+	lang="en"
+	canonicalPath="/portfolio/en"
+	alternates={[
+		{ lang: 'es-CL', path: '/portfolio' },
+		{ lang: 'en', path: '/portfolio/en' },
+	]}
+	homePath="/portfolio/en"
+	navItems={[
+		{ label: 'Services', href: '#services' },
+		{ label: 'Projects', href: '#projects' },
+		{ label: 'About', href: '/portfolio/en/about' },
+		{ label: 'Contact', href: '#contact' },
+	]}
+	switchHref="/portfolio"
+	switchLabel="ES"
+	switchLang="es"
+>
+	<section class="hero">
+		<div class="container hero-grid">
+			<div class="reveal">
+				<p class="eyebrow">Power Platform + .NET Developer</p>
+				<h1 class="hero-name">
+					<span class="typewriter-text" data-typewriter={SITE.displayName} aria-label={SITE.displayName}></span>
+				</h1>
+				<h2 class="hero-value">I build enterprise automation systems that create measurable business impact.</h2>
+				<p>
+					I am {SITE.author}, a {SITE.roleEn} based in {SITE.location}. I design apps, integrations, and
+					automations that transform manual workflows into scalable operations.
+				</p>
+				<div class="cta-row">
+					<a class="btn btn-primary" href={`mailto:${CONTACT.email}`}>
+						<Icon name="mail" size={18} className="btn__icon" />
+						Send email
+					</a>
+					<a class="btn btn-secondary" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+						<Icon name="whatsapp" size={18} className="btn__icon" />
+						WhatsApp
+					</a>
+				</div>
+			</div>
+			<aside class="impact-panel reveal" aria-label="Results">
+				<p class="eyebrow">Proven results</p>
+				<div class="hero-kpis">
+					<div class="kpi">
+						<strong>-35%</strong>
+						<span>operational time in critical business automations</span>
+					</div>
+					<div class="kpi">
+						<strong>+40%</strong>
+						<span>query performance on Dataverse in production scenarios</span>
+					</div>
+				</div>
+			</aside>
+		</div>
+	</section>
+
+	<section id="services" class="section">
+		<div class="container">
+			<h2 class="section-title">What I do</h2>
+			<p class="section-intro">
+				I solve operational bottlenecks by combining process design, automation, and reliable data
+				modeling.
+			</p>
+			<div class="service-grid">
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="apps" size={18} />
+						<h3>Enterprise Power Apps</h3>
+					</div>
+					<p>Canvas and Model-Driven apps for sales, service, and operations teams.</p>
+				</article>
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="flow" size={18} />
+						<h3>Power Automate workflows</h3>
+					</div>
+					<p>Robust process automation with error handling and production-level traceability.</p>
+				</article>
+				<article class="panel reveal">
+					<div class="service-title">
+						<Icon name="api" size={18} />
+						<h3>Integrations and backend</h3>
+					</div>
+					<p>C# plugins, REST APIs, and .NET integration layers across business channels.</p>
+				</article>
+			</div>
+		</div>
+	</section>
+
+	<section id="projects" class="section">
+		<div class="container">
+			<h2 class="section-title">Featured projects</h2>
+			<p class="section-intro">
+				Three real cases showing how I connect technical execution to business outcomes.
+			</p>
+			<div class="cards-grid">
+				{
+					projects.map((project) => (
+						<ProjectCard
+							title={project.data.title}
+							excerpt={project.data.excerpt}
+							client={project.data.client}
+							period={project.data.period}
+							stack={project.data.stack}
+							metrics={project.data.metrics}
+							href={`/portfolio/en/projects/${project.data.urlSlug}`}
+							detailLabel="View full case"
+						/>
+					))
+				}
+			</div>
+		</div>
+	</section>
+
+	<section id="about" class="section">
+		<div class="container about-grid">
+			<article class="panel reveal">
+				<h2 class="section-title">About me</h2>
+				<p>
+					I am a software professional focused on Microsoft ecosystem solutions and backend development.
+					My working style is practical: understand business context first, then build for durability.
+				</p>
+				<p>
+					I enjoy collaborating with teams that need reliable automation, clean data flows, and
+					continuous improvement.
+				</p>
+				<a class="inline-link inline-link--with-icon" href="/portfolio/en/about">
+					Read full profile
+					<Icon name="arrow-right" size={16} />
+				</a>
+			</article>
+			<article class="panel reveal">
+				<h3>Profiles and resources</h3>
+				<div class="resource-grid">
+					<a class="resource-btn" href={SOCIAL.linkedin} target="_blank" rel="noreferrer noopener">
+						<Icon name="linkedin" size={18} />
+						<span>LinkedIn</span>
+					</a>
+					<a class="resource-btn" href={SOCIAL.github} target="_blank" rel="noreferrer noopener">
+						<Icon name="github" size={18} />
+						<span>GitHub</span>
+					</a>
+					<a class="resource-btn" href="/files/Bryan_Becerra_CV_EN.pdf" target="_blank">
+						<Icon name="download" size={18} />
+						<span>CV English (PDF)</span>
+					</a>
+					<a class="resource-btn" href="/files/Bryan_Becerra_CV_ES.pdf" target="_blank">
+						<Icon name="download" size={18} />
+						<span>CV Español (PDF)</span>
+					</a>
+				</div>
+			</article>
+		</div>
+	</section>
+
+	<section id="contact" class="section">
+		<div class="container panel reveal">
+			<h2 class="section-title">Contact</h2>
+			<p>
+				Open to full-time opportunities and freelance projects across Power Platform automation and .NET
+				backend development.
+			</p>
+			<div class="cta-row">
+				<a class="btn btn-primary" href={`mailto:${CONTACT.email}`}>
+					<Icon name="mail" size={18} className="btn__icon" />
+					Send email
+				</a>
+				<a class="btn btn-secondary" href={whatsAppUrl} target="_blank" rel="noreferrer noopener">
+					<Icon name="whatsapp" size={18} className="btn__icon" />
+					Message on WhatsApp
+				</a>
+			</div>
+		</div>
+	</section>
+</BaseLayout>

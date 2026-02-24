@@ -1,0 +1,69 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+
+export async function getStaticPaths() {
+	const projects = await getCollection('projects', ({ data }) => data.lang === 'es');
+	return projects.map((project) => ({
+		params: { slug: project.data.urlSlug },
+		props: { project },
+	}));
+}
+
+const { project } = Astro.props as { project: CollectionEntry<'projects'> };
+const enProject = (
+	await getCollection(
+		'projects',
+		({ data }) => data.lang === 'en' && data.projectKey === project.data.projectKey,
+	)
+).at(0);
+const { Content } = await project.render();
+---
+
+<BaseLayout
+	title={`${project.data.title} | Bryan Becerra`}
+	description={project.data.excerpt}
+	lang="es"
+	canonicalPath={`/portfolio/proyectos/${project.data.urlSlug}`}
+	alternates={[
+		{ lang: 'es-CL', path: `/portfolio/proyectos/${project.data.urlSlug}` },
+		{ lang: 'en', path: enProject ? `/portfolio/en/projects/${enProject.data.urlSlug}` : '/portfolio/en' },
+	]}
+	homePath="/portfolio"
+	navItems={[
+		{ label: 'Inicio', href: '/portfolio' },
+		{ label: 'Proyectos', href: '/portfolio#proyectos' },
+		{ label: 'Contacto', href: '/portfolio#contacto' },
+	]}
+	switchHref={enProject ? `/portfolio/en/projects/${enProject.data.urlSlug}` : '/portfolio/en'}
+	switchLabel="EN"
+	switchLang="en"
+>
+	<section class="section">
+		<div class="container">
+			<a class="back-link" href="/portfolio#proyectos">← Volver a proyectos</a>
+			<article class="panel reveal">
+				<p class="eyebrow">{project.data.client} · {project.data.period}</p>
+				<h1 class="section-title">{project.data.title}</h1>
+				<p class="section-intro">{project.data.excerpt}</p>
+				<ul class="tag-list">
+					{
+						project.data.stack.map((item) => (
+							<li class="chip">{item}</li>
+						))
+					}
+				</ul>
+				<ul class="metric-list">
+					{
+						project.data.metrics.map((metric) => (
+							<li>{metric}</li>
+						))
+					}
+				</ul>
+				<div class="prose">
+					<Content />
+				</div>
+			</article>
+		</div>
+	</section>
+</BaseLayout>
